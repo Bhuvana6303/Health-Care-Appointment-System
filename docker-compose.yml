@@ -1,0 +1,18 @@
+services:
+  doctor-service:
+    build: ./doctor-service
+    ports:
+      - "3001:3001"
+
+  notification-service:
+    build: ./notification-service
+    ports:
+      - "3003:3003"
+
+  appointment-service:
+    build: ./appointment-service
+    ports:
+      - "3002:3002"
+    depends_on:
+      - doctor-service
+      - notification-service
